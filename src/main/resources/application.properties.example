@@ -2,3 +2,4 @@ spring.application.name=cinema-api
 spring.datasource.url=jdbc:postgresql://localhost:5432/Cinema
 spring.datasource.username=user
 spring.datasource.password=password
+spring.jpa.hibernate.ddl-auto=none
