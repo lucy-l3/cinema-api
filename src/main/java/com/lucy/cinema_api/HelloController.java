@@ -1,5 +1,7 @@
 package com.lucy.cinema_api;
 
+/* test to prove the server worked before adding database
+ * will be deleted later. */
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
