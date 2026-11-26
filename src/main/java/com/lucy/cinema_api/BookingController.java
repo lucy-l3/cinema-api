@@ -1,8 +1,11 @@
 package com.lucy.cinema_api;
 
 import java.util.List;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import java.time.LocalDateTime;
 
 @RestController
 public class BookingController {
@@ -16,5 +19,17 @@ public class BookingController {
     @GetMapping("/bookings")
     public List<Booking> getBookings() {
         return bookingRepository.findAll();
+    }
+
+    @PostMapping("/bookings")
+    public String addBooking(@RequestBody Booking booking) {
+        booking.setBookingDate(LocalDateTime.now());
+
+        try {
+            bookingRepository.save(booking);
+            return "Booking Saved";
+        } catch (DataIntegrityViolationException e) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Seat already booked for this screening.");
+        }
     }
 }

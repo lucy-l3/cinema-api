@@ -1,6 +1,7 @@
 package com.lucy.cinema_api;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "bookings")
@@ -21,7 +22,7 @@ public class Booking {
     private String customerName;
 
     @Column(name = "booking_date")
-    private String bookingDate;
+    private LocalDateTime bookingDate;
 
     public Booking() {
     }
@@ -42,7 +43,11 @@ public class Booking {
         return customerName;
     }
 
-    public String getBookingDate() {
+    public LocalDateTime getBookingDate() {
         return bookingDate;
+    }
+
+    public void setBookingDate(LocalDateTime now) {
+        bookingDate = now;
     }
 }
